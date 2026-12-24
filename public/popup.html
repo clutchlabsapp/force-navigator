@@ -6,11 +6,16 @@ body {width:400px}
 </style>
 	</head>
 	<body>
+		<div id="siteAccess" style="border:1px solid #c33;padding:4px;margin-bottom:1em" hidden>
+			<p>The Navigator isn't allowed on every Salesforce page yet, so it won't show up on some of them (like Setup).</p>
+			<button id="allowSiteAccess">Allow access</button>
+			<p><small>Then refresh any open Salesforce pages.</small></p>
+		</div>
 		<div style="border:1px solid #ddd;margin-bottom:1em">
-			<h4 style="padding:4px">Default shortcut keys<br/><small>(customize your options at chrome://extensions/shortcuts)</small></h4>
+			<h4 style="padding:4px">Default shortcut keys<br/><small>(customize your options at chrome://extensions/shortcuts, or in Firefox at about:addons > gear icon > Manage Extension Shortcuts)</small></h4>
 			<ul>
 				<li>Control + Shift + Space: Navigator Bar</li>
-				<li>Control + Shift + A: Lightning App Menu</li>
+				<li>Control + Shift + A: Lightning App Menu (Control + Shift + L in Firefox)</li>
 				<li>Control + Shift + 1: Tasks</li>
 				<li>Control + Shift + 2: Reports</li>
 			</ul>

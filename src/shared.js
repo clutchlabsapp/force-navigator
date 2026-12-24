@@ -46,16 +46,22 @@ export const ui = {
 		div.setAttribute("class", theme)
 		const loaderURL = chrome.runtime.getURL("images/ajax-loader.gif")
 		const logoURL = chrome.runtime.getURL("images/sf-navigator128.png")
-		div.innerHTML = `
-<div id="sfnavSearchBox">
-	<div class="sfnav_wrapper">
-		<input type="text" id="sfnavQuickSearch" autocomplete="off"/>
-		<img id="sfnavLoader" src= "${loaderURL}"/>
-		<img id="sfnav_logo" src= "${logoURL}"/>
-	</div>
-	<div class="sfnav_shadow" id="sfnav_shadow"/>
-	<div class="sfnavOutput" id="sfnavOutput"/>
-</div>`
+		const el = (tag, attributes, ...children)=>{
+			const node = document.createElement(tag)
+			for(const name in attributes) node.setAttribute(name, attributes[name])
+			node.append(...children)
+			return node
+		}
+		div.append(el("div", {"id": "sfnavSearchBox"},
+			el("div", {"class": "sfnav_wrapper"},
+				el("input", {"type": "text", "id": "sfnavQuickSearch", "autocomplete": "off"}),
+				el("img", {"id": "sfnavLoader", "src": loaderURL}),
+				el("img", {"id": "sfnav_logo", "src": logoURL})
+			),
+			el("div", {"class": "sfnav_shadow", "id": "sfnav_shadow"},
+				el("div", {"class": "sfnavOutput", "id": "sfnavOutput"})
+			)
+		))
 		document.body.appendChild(div)
 		ui.searchBox = document.getElementById("sfnavSearchBox")
 		ui.navOutput = document.getElementById("sfnavOutput")
@@ -276,7 +282,7 @@ export const ui = {
 		ui.searchBox.appendChild(err)
 	},
 	"clearOutput": ()=>{
-		ui.navOutput.innerHTML = ""
+		ui.navOutput.replaceChildren()
 		forceNavigator.listPosition = -1
 	},
 	"doSearch": (e)=>{
@@ -583,7 +589,8 @@ export const forceNavigatorSettings = {
 	"settingsOnly": ()=>JSON.parse(JSON.stringify(forceNavigatorSettings)),
 	"set": (key, value)=>chrome.storage.sync.set({[key]: value}).then(()=>forceNavigator.refreshAndClear()),
 	"loadSettings": ()=>{
-		chrome.storage.sync.get(forceNavigatorSettings, settings=>{
+		// Pass plain values only: Firefox rejects defaults that contain functions
+		chrome.storage.sync.get(forceNavigatorSettings.settingsOnly(), settings=>{
 			for(const k in settings) { forceNavigatorSettings[k] = settings[k] }
 			forceNavigator.serverInstance = forceNavigator.getServerInstance(forceNavigatorSettings)
 			// Storage reads are async: rebuild the Setup commands now that Classic/Lightning mode is known
@@ -999,7 +1006,7 @@ export const forceNavigator = {
 			Object.assign(forceNavigator.labelToSobjectApiNameMapping, response.labelToSobjectApiNameMapping)
 		})
 		chrome.runtime.sendMessage({...options, "action": "getActiveFlows"}, addCommands)
-		forceNavigator.otherExtensions.filter(e=>{ return e.platform == (!!window.chrome ? "chrome-extension" : "moz-extension") }).forEach(e=>chrome.runtime.sendMessage(
+		forceNavigator.otherExtensions.filter(e=>{ return chrome.runtime.getURL("").startsWith(e.platform + ":") }).forEach(e=>chrome.runtime.sendMessage(
 			{...options, "action": "getOtherExtensionCommands", "otherExtension": e }, addCommands)
 		)
 		ui.hideLoadingIndicator()

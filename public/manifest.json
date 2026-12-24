@@ -2,6 +2,16 @@
 	"name": "Salesforce Navigator for Lightning",
 	"version": "4.11.1",
 	"manifest_version": 3,
+	"minimum_chrome_version": "121",
+	"browser_specific_settings": {
+		"gecko": {
+			"id": "{8597d04c-8508-4782-b04e-3f675b36d740}",
+			"strict_min_version": "140.0",
+			"data_collection_permissions": {
+				"required": ["websiteContent"]
+			}
+		}
+	},
 	"description": "Get more done in Salesforce - list and search records, make new ones, create a task or login as on the fly!",
 	"action": {
 		"default_icon": "images/sf-navigator32.png",
@@ -26,6 +36,7 @@
 	],
 	"background": {
 	    "service_worker": "serviceWorker.js",
+	    "scripts": ["serviceWorker.js"],
 	    "type": "module"
 	},
 	"content_scripts": [{

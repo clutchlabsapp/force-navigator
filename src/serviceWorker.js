@@ -277,6 +277,17 @@ const getCommandsHistory = async (request, sendResponse)=>{
 	sendResponse({"commandsHistory": await cache.get(historyKey(request.orgId)) ?? []})
 }
 
+// Firefox uses Ctrl+Shift+A itself (search tabs, or Add-ons in older versions). Only Firefox has commands.update, so Chrome keeps its shortcut
+chrome.runtime.onInstalled.addListener(async ()=>{
+	if(!chrome.commands.update) return
+	// Firefox doesn't grant new sites when an extension updates; the help page has a button to allow them
+	if(!await chrome.permissions.contains({"origins": chrome.runtime.getManifest().host_permissions}))
+		chrome.tabs.create({"url": chrome.runtime.getURL("popup.html")})
+	const appMenu = (await chrome.commands.getAll()).find(c=>c.name == "showAppMenu")
+	if(appMenu?.shortcut.endsWith("+Shift+A"))
+		await chrome.commands.update({"name": "showAppMenu", "shortcut": "Ctrl+Shift+L"})
+})
+
 chrome.commands.onCommand.addListener((command)=>{
 	switch(command) {
 		case 'showSearchBox': showElement("searchBox"); break
