@@ -1,7 +1,7 @@
 name: Build and release
 
-# Every push is built and checked. When master has a version (public/manifest.json)
-# that hasn't been released yet, the build is published as release v<version>.
+# Every push is built and checked. When the default branch has a version
+# (public/manifest.json) that hasn't been released yet, the build is published as release v<version>.
 on:
   push:
     branches: ["**"]
@@ -36,7 +36,7 @@ jobs:
 
   release:
     needs: build
-    if: github.ref == 'refs/heads/master'
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     permissions:
       contents: write
