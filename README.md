@@ -1,6 +1,8 @@
 # Salesforce Navigator for Lightning
 **[Available on Chrome Web Store now](https://chrome.google.com/webstore/detail/salesforce-navigator-for/pbjjdhghffpemcglcadejmkcpnpmlklh)**
 
+**[Download the latest build](https://github.com/clutchlabsapp/force-navigator/releases/latest/download/salesforce-navigator.zip)** - unzip it, then in Chrome go to chrome://extensions, turn on Developer mode, and choose "Load unpacked". In Firefox go to about:debugging > This Firefox > Load Temporary Add-on and pick the zip (Firefox removes it when it closes).
+
 ## Now supports Lightning
 
 Get more done in Salesforce - list and search records, make new ones, create a task or login as on the fly!
