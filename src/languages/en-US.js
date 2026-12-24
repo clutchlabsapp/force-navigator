@@ -52,7 +52,9 @@ module.exports = {
 		"objects.relatedLookupFilters": "Related Lookup Filters",
 		"objects.searchLayouts": "Search Layouts",
 		"objects.triggers": "Triggers",
-		"objects.lightningPages": "Lightning Record Pages",
+		"objects.flowTriggers": "Flow Triggers",
+		"objects.scopingRules": "Scoping Rules",
+		"objects.objectAccess": "Object Access",
 		"objects.validationRules": "Validation Rules",
 		"objects.details": "Details",
 		"setup.enhancedProfiles": "Enhanced Profiles",
@@ -263,6 +265,11 @@ module.exports = {
 		"setup.cors" : "Cross-Origin Resource Sharing (CORS)",
 		"setup.storageUsage" : "Storage Usage",
 		"setup.scratchOrgs" : "Scratch Orgs",
-		"setup.userManagementSettings" : "User Management Settings"
+		"setup.userManagementSettings" : "User Management Settings",
+		"setup.agents" : "Agentforce Agents",
+		"setup.promptBuilder" : "Prompt Builder",
+		"setup.einsteinSetup" : "Einstein Setup",
+		"setup.dataCloudSetup" : "Data Cloud Setup",
+		"setup.flowTriggerExplorer" : "Flow Trigger Explorer"
 	},
 }
