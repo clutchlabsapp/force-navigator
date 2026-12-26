@@ -407,7 +407,6 @@ export const ui = {
 			cmdKey = "commands.loginAs"
 			//details = ui.quickSearch.value
 		}
-console.log(cmdKey)
 		switch(ui.lookupMode) {
 			case LOOKUP_MODE_SHOW_SEARCH_RESULTS:
 				//Search mode
@@ -615,6 +614,12 @@ export const forceNavigatorSettings = {
 	}
 }
 
+const specialCases = {
+	"Opportunity": { "sortValue": 1.1 },
+	"setup.debugLogs": { "sortValue": 1.1 },
+	"Profile": { "lightning": {"listUrl": "/lightning/setup/EnhancedProfiles/home" } }
+}
+
 export const forceNavigator = {
 	"organizationId": null,
 	"userId": null,
@@ -679,14 +684,16 @@ export const forceNavigator = {
 		if (forceNavigatorSettings.lightningMode && name.endsWith("__mdt")) { baseUrl += "/lightning/setup/CustomMetadata/page?address=" }
 		commands[keyPrefix + ".list"] = {
 			"key": keyPrefix + ".list",
-			"url": `${baseUrl}/${keyPrefix}`,
+			"url": specialCases[name]?.[forceNavigatorSettings.lightningMode ? "lightning" : "classic"]?.listUrl ?? `${baseUrl}/${keyPrefix}`,
 			"label": t("prefix.list") + " " + labelPlural,
+			"sortValue": specialCases[name]?.sortValue ?? 1,
 			"apiname": name
 		}
 		commands[keyPrefix + ".new"] = {
 			"key": keyPrefix + ".new",
 			"url": `${baseUrl}/${keyPrefix}/e`,
 			"label": t("prefix.new") + " " + label,
+			"sortValue": specialCases[name]?.sortValue ?? 1,
 			"apiname": name
 		}
 		if(forceNavigatorSettings.lightningMode) {
@@ -696,6 +703,7 @@ export const forceNavigator = {
 					"key": keyPrefix + "." + key,
 					"url": targetUrl + forceNavigator.objectSetupLabelsMap[key],
 					"label": [t("prefix.setup"), label, t(key)].join(" > "),
+					"sortValue": specialCases[name]?.sortValue ?? 1,
 					"apiname": name
 				}
 			})
@@ -893,6 +901,7 @@ export const forceNavigator = {
 			forceNavigator.commands[c] = {
 				"key": c,
 				"url": forceNavigator.urlMap[c][modeUrl],
+				"sortValue": specialCases[c]?.sortValue ?? 1,
 				"label": [t("prefix.setup"), t(c)].join(" > ")
 			}
 		})
@@ -1703,6 +1712,10 @@ export const forceNavigator = {
 			"lightning": "/lightning/setup/WorkflowSettings/home",
 			"classic": "/_ui/core/workflow/WorkflowSettingsUi?retURL=%2Fui%2Fsetup%2FSetup%3Fsetupid%3DWorkflow&setupid=WorkflowSettings"
 		},
+		"setup.processBuilder": {
+			"lightning": "/lightning/setup/ProcessAutomation/home",
+			"classic": "/processui/processui.app?retURL=%2Fui%2Fsetup%2FSetup%3Fsetupid%3DWorkflow&setupid=ProcessAutomation&SetupDomainProbePassed=true"
+		},
 		"setup.apexClasses": {
 			"lightning": "/lightning/setup/ApexClasses/home",
 			"classic": "/01p?retURL=%2Fsetup%2Fintegratesplash.jsp%3Fsetupid%3DDevToolsIntegrate%26retURL%3D%252Fui%252Fsetup%252FSetup%253Fsetupid%253DDevToolsIntegrate&setupid=ApexClasses"
@@ -1754,6 +1767,10 @@ export const forceNavigator = {
 		"setup.debugMode": {
 			"lightning": "/lightning/setup/UserDebugModeSetup/home",
 			"classic": "/ui/aura/impl/setup/UserDebugModeSetupPage?retURL=%2Fui%2Fsetup%2FSetup%3Fsetupid%3DLightningComponents&setupid=UserDebugModeSetup"
+		},
+		"setup.debugLogs": {
+			"lightning": "/lightning/setup/ApexDebugLogs/home",
+			"classic": ""
 		},
 		"setup.visualforcePages": {
 			"lightning": "/lightning/setup/ApexPages/home",
@@ -1970,13 +1987,13 @@ export const sfObjectsGetData = {
 					"key": key,
 					"url": `/lightning/setup/ObjectManager/${apiname}/FieldsAndRelationships/${fieldId}/view`,
 					"label": label + " >> " + f.QualifiedApiName,
-					"sortValue" : 0.9  // Will cuase it to appear low on the sort
+					"sortValue" : 0.9  // Will cause it to appear low on the sort
 				}
 				objCommands[key+ ".fieldLevelSecurity"] = {
 					"key": key + ".fieldLevelSecurity",
 					"url": `/lightning/setup/ObjectManager/${apiname}/FieldsAndRelationships/${fieldId}/edit?standardEdit=true`,
 					"label": label + " >> " + f.QualifiedApiName + " >> Field Level Security",
-					"sortValue" : 0.1  // Will cuase it to appear low on the sort
+					"sortValue" : 0.8  // Will cause it to appear low on the sort
 				}
 			})
 			return objCommands
